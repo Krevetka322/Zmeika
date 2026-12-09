@@ -130,6 +130,21 @@ namespace Zmeika.logic
 
                 return true; 
             }
+            public void Shrink(int segments)
+            {
+                if (_pendingGrowth > 0)
+                {
+                    int cancel = Math.Min(_pendingGrowth, segments);
+                    _pendingGrowth -= cancel;
+                    segments -= cancel;
+                }
+
+                while (segments > 0 && Snake.Count > 2)
+                {
+                    Snake.RemoveAt(Snake.Count - 1);
+                    segments--;
+                }
+            }
         }
     }
 }

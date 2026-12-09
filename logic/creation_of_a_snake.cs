@@ -40,8 +40,16 @@ namespace Zmeika.logic
                     part.BringToFront();
                 }
 
+                // 2. НОВОЕ: Скрываем лишние PictureBox, если змейку укоротили ножницами
+                for (int i = snakeCoordinates.Count; i < _snakeParts.Count; i++)
+                {
+                    _snakeParts[i].Visible = false;
+                }
+
+                // 3. Показываем и расставляем актуальные сегменты
                 for (int i = 0; i < snakeCoordinates.Count; i++)
                 {
+                    _snakeParts[i].Visible = true;
                     _snakeParts[i].Location = new Point(
                         snakeCoordinates[i].X * _cellSize,
                         snakeCoordinates[i].Y * _cellSize

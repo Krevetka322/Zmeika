@@ -5,7 +5,8 @@ using Zmeika.logic;
 using static Zmeika.logic.create_food;
 using static Zmeika.logic.creation_of_a_snake;
 using static Zmeika.logic.filling;
-using static Zmeika.logic.GameEngine; 
+using static Zmeika.logic.GameEngine;
+
 namespace Zmeika
 {
     public partial class Level1 : Form
@@ -39,8 +40,11 @@ namespace Zmeika
             timer1.Interval = NormalSpeed;
             timer1.Start();
 
-            timer2.Interval = 10000;
+            timer2.Interval = 10000; 
             timer2.Start();
+
+            timer3.Interval = 15000; 
+            timer3.Start();
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -74,7 +78,7 @@ namespace Zmeika
                 _boostTicksLeft--;
                 if (_boostTicksLeft == 0)
                 {
-                    timer1.Interval = NormalSpeed; 
+                    timer1.Interval = NormalSpeed;
                 }
             }
 
@@ -84,6 +88,7 @@ namespace Zmeika
             {
                 timer1.Stop();
                 timer2.Stop();
+                timer3.Stop();
                 MessageBox.Show("Игра окончена! Врезались.");
                 return;
             }
@@ -105,6 +110,12 @@ namespace Zmeika
                 _boostTicksLeft = 35;
             }
 
+            if (_foodManager.IsScissorsActive && head == _foodManager.ScissorsPosition)
+            {
+                _engine.Shrink(2);
+                _foodManager.HideScissors();
+            }
+
             _snakeView.UpdateSnakeVisuals(_engine.Snake);
         }
 
@@ -113,6 +124,14 @@ namespace Zmeika
             if (!_foodManager.IsGoldenActive && !_engine.IsGameOver)
             {
                 _foodManager.SpawnGoldenFood(_engine.Snake);
+            }
+        }
+
+        private void timer3_Tick(object sender, EventArgs e)
+        {
+            if (!_foodManager.IsScissorsActive && !_engine.IsGameOver)
+            {
+                _foodManager.SpawnScissors(_engine.Snake);
             }
         }
     }
