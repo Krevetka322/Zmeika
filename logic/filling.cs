@@ -29,7 +29,6 @@ namespace Zmeika.logic
                         }
                     }
                 }
-
                 return bmp;
             }
         }

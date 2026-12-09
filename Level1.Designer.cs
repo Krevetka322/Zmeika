@@ -28,7 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             pictureBox1 = new PictureBox();
+            timer1 = new System.Windows.Forms.Timer(components);
+            timer2 = new System.Windows.Forms.Timer(components);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
@@ -41,6 +44,16 @@
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
+            // timer1
+            // 
+            timer1.Interval = 150;
+            timer1.Tick += timer1_Tick;
+            // 
+            // timer2
+            // 
+            timer2.Interval = 500;
+            timer2.Tick += timer2_Tick;
+            // 
             // Level1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -48,7 +61,9 @@
             BackColor = Color.White;
             ClientSize = new Size(638, 447);
             Controls.Add(pictureBox1);
+            MaximizeBox = false;
             Name = "Level1";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Level1";
             Load += Level1_Load;
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -58,5 +73,7 @@
         #endregion
 
         private PictureBox pictureBox1;
+        private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.Timer timer2;
     }
 }
